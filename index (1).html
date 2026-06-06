@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folk Valley · Профиль</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: #12121a;
+            --purple: #8b5cf6;
+            --purple-light: #a78bfa;
+            --purple-dark: #6d28d9;
+            --pink: #d946ef;
+            --text: #e2e0e7;
+            --text-secondary: #9ca3af;
+            --glass: rgba(139, 92, 246, 0.06);
+            --glass-border: rgba(139, 92, 246, 0.12);
+            --glow: 0 0 40px rgba(139, 92, 246, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Анимированный фон */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-glow .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+        .bg-glow .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--purple);
+            top: -10%;
+            left: -20%;
+            animation-delay: 0s;
+        }
+        .bg-glow .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: var(--pink);
+            bottom: -10%;
+            right: -15%;
+            animation-delay: 4s;
+        }
+        .bg-glow .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--purple-dark);
+            top: 50%;
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.9); }
+            75% { transform: translate(10px, -10px) scale(1.05); }
+        }
+
+        /* Основной контент */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+
+        /* Хедер */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .header .logo-text {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--purple-light);
+            margin-bottom: 6px;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--purple-light), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Карточка профиля */
+        .profile-card {
+            background: var(--card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: var(--glow);
+        }
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--purple-light), transparent);
+            opacity: 0.5;
+        }
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, var(--glass), transparent 70%);
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Аватар */
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+            z-index: 1;
+        }
+        .avatar-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            animation: ringPulse 3s ease-in-out infinite;
+            z-index: 0;
+        }
+        @keyframes ringPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+            border: 3px solid var(--card);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .username {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        .nick {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ID с градиентом */
+        .user-id {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--purple-light);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 6px 16px;
+            border-radius: 50px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+        .user-id:hover {
+            background: rgba(139, 92, 246, 0.12);
+            border-color: rgba(139, 92, 246, 0.25);
+        }
+        .user-id .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: dotBlink 2s ease-in-out infinite;
+        }
+        @keyframes dotBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Секция групп */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding: 0 4px;
+            animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .section-header .icon {
+            font-size: 18px;
+        }
+        .section-header h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .section-header .count {
+            font-size: 12px;
+            color: var(--purple-light);
+            background: var(--glass);
+            padding: 2px 10px;
+            border-radius: 50px;
+        }
+
+        /* Карточка группы */
+        .group-card {
+            background: var(--card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .group-card:active {
+            transform: scale(0.97);
+            background: rgba(139, 92, 246, 0.06);
+        }
+        .group-card:hover {
+            border-color: rgba(139, 92, 246, 0.25);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.08);
+        }
+        .group-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(139, 92, 246, 0.08), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .group-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Аватар группы */
+        .group-avatar-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+        .group-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--purple-dark), var(--pink));
+        }
+        .group-avatar-placeholder {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple-dark), var(--pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .group-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .group-name {
+            font-weight: 600;
+            font-size: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 3px;
+        }
+        .group-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .group-meta .status {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: dotBlink 2s ease-in-out infinite;
+        }
+
+        .arrow-icon {
+            color: var(--text-secondary);
+            font-size: 22px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .group-card:hover .arrow-icon {
+            transform: translateX(4px);
+            color: var(--purple-light);
+        }
+
+        /* Пустое состояние */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .empty-state .emoji {
+            font-size: 48px;
+            margin-bottom: 12px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Скелетон-лоадер */
+        .skeleton {
+            background: var(--card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: shimmer 1.5s ease-in-out infinite;
+        }
+        .skeleton-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, var(--glass) 25%, rgba(139, 92, 246, 0.15) 50%, var(--glass) 75%);
+            background-size: 200% 100%;
+            animation: shimmerBg 1.5s infinite;
+        }
+        .skeleton-text {
+            flex: 1;
+        }
+        .skeleton-line {
+            height: 12px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--glass) 25%, rgba(139, 92, 246, 0.15) 50%, var(--glass) 75%);
+            background-size: 200% 100%;
+            animation: shimmerBg 1.5s infinite;
+            margin-bottom: 8px;
+        }
+        .skeleton-line:last-child {
+            width: 50%;
+            margin-bottom: 0;
+        }
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        @keyframes shimmerBg {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            letter-spacing: 1px;
+            animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .footer span {
+            color: var(--purple-light);
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Хедер -->
+        <div class="header">
+            <div class="logo-text">Folk Valley</div>
+            <h1>Профиль</h1>
+        </div>
+
+        <!-- Карточка профиля -->
+        <div class="profile-card">
+            <div class="avatar-wrapper">
+                <div class="avatar-ring"></div>
+                <img class="avatar" id="avatar" src="" alt="Avatar">
+            </div>
+            <div class="username" id="username">Загрузка...</div>
+            <div class="nick" id="nick"></div>
+            <div class="user-id">
+                <span class="dot"></span>
+                <span id="userId">ID: ...</span>
+            </div>
+        </div>
+
+        <!-- Секция групп -->
+        <div class="section-header">
+            <span class="icon">💬</span>
+            <h2>Ваши группы</h2>
+            <span class="count" id="groupCount">0</span>
+        </div>
+
+        <div id="groups-container">
+            <div class="skeleton">
+                <div class="skeleton-avatar"></div>
+                <div class="skeleton-text">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                </div>
+            </div>
+            <div class="skeleton">
+                <div class="skeleton-avatar"></div>
+                <div class="skeleton-text">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Сделано с <span>♥</span> · Folk Valley Bot
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        // Устанавливаем цвет верхней панели
+        tg.setHeaderColor('#0a0a0f');
+        tg.setBackgroundColor('#0a0a0f');
+
+        const user = tg.initDataUnsafe?.user;
+        const BOT_TOKEN = 'ТВОЙ_ТОКЕН_БОТА'; // <-- ВСТАВЬ ТОКЕН
+
+        // Профиль
+        function renderProfile() {
+            if (!user) {
+                document.getElementById('username').textContent = 'Гость';
+                document.getElementById('nick').textContent = 'Откройте через Telegram';
+                document.getElementById('userId').textContent = 'ID: —';
+                return;
+            }
+
+            document.getElementById('username').textContent = user.username ? '@' + user.username : 'Пользователь';
+            document.getElementById('nick').textContent = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Без имени';
+            document.getElementById('userId').textContent = 'ID: ' + user.id;
+
+            const avatar = document.getElementById('avatar');
+            if (user.photo_url) {
+                avatar.src = user.photo_url;
+            } else {
+                const initial = (user.first_name?.[0] || '?').toUpperCase();
+                avatar.style.display = 'none';
+                // Создаём заглушку
+                const wrapper = document.querySelector('.avatar-wrapper');
+                const placeholder = document.createElement('div');
+                placeholder.style.cssText = `
+                    width: 90px; height: 90px; border-radius: 50%;
+                    background: linear-gradient(135deg, #8b5cf6, #d946ef);
+                    display: flex; align-items: center; justify-content: center;
+                    font-size: 36px; font-weight: 700; color: white;
+                    position: relative; z-index: 1; border: 3px solid #12121a;
+                `;
+                placeholder.textContent = initial;
+                wrapper.appendChild(placeholder);
+            }
+        }
+
+        // Группы
+        async function loadGroups() {
+            const container = document.getElementById('groups-container');
+
+            if (!user) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="emoji">🔒</div>
+                        <p>Откройте Mini App<br>через Telegram бота</p>
+                    </div>`;
+                return;
+            }
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUserGroups?user_id=${user.id}`);
+                const data = await response.json();
+
+                if (!data.ok || !data.result || data.result.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="emoji">😺</div>
+                            <p>У вас пока нет групп<br>с ботом Folk Valley</p>
+                            <p style="font-size:12px;margin-top:8px;color:#8b5cf6;">Добавьте бота в группу, чтобы она появилась здесь</p>
+                        </div>`;
+                    document.getElementById('groupCount').textContent = '0';
+                    return;
+                }
+
+                document.getElementById('groupCount').textContent = data.result.length;
+                container.innerHTML = '';
+
+                data.result.forEach((group, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'group-card';
+                    card.style.animationDelay = `${index * 0.08}s`;
+                    card.onclick = () => {
+                        if (group.invite_link) {
+                            tg.openTelegramLink(group.invite_link);
+                        } else {
+                            tg.showAlert('Нет ссылки для входа в группу');
+                        }
+                    };
+
+                    // Эффект свечения за мышкой
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = ((e.clientX - rect.left) / rect.width) * 100;
+                        const y = ((e.clientY - rect.top) / rect.height) * 100;
+                        card.style.setProperty('--mouse-x', x + '%');
+                        card.style.setProperty('--mouse-y', y + '%');
+                    });
+
+                    const avatarHtml = group.photo_url
+                        ? `<img class="group-avatar" src="${group.photo_url}" alt="${group.title}" loading="lazy">`
+                        : `<div class="group-avatar-placeholder">${(group.title?.[0] || 'G').toUpperCase()}</div>`;
+
+                    card.innerHTML = `
+                        <div class="group-avatar-wrapper">${avatarHtml}</div>
+                        <div class="group-info">
+                            <div class="group-name">${escapeHtml(group.title || 'Группа')}</div>
+                            <div class="group-meta">
+                                <span class="status"></span>
+                                <span>${group.member_count || '?'} уч.</span>
+                            </div>
+                        </div>
+                        <div class="arrow-icon">→</div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (e) {
+                console.error('Ошибка загрузки групп:', e);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="emoji">⚠️</div>
+                        <p>Не удалось загрузить группы</p>
+                        <p style="font-size:12px;margin-top:8px;color:#8b5cf6;">Попробуйте позже</p>
+                    </div>`;
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Старт
+        renderProfile();
+        loadGroups();
+
+        // Анимация появления групп при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.group-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(10px)';
+            card.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
